@@ -23,7 +23,9 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
     return res.status(401).json({ error: "missing_bearer_token" });
   }
   try {
-    const claims = jwt.verify(token, config.jwtSecret) as SessionClaims;
+    const claims = jwt.verify(token, config.jwtSecret, {
+      algorithms: ["HS256"],
+    }) as SessionClaims;
     req.customerId = claims.sub;
     return next();
   } catch {
